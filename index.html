@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Uniswap Pool</title>
+  <style>
+    body { text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Uniswap V3 Pool Data</h1>
+  <button onclick="fetchPoolData()">Fetch Data</button>
+  <div id="result"></div>
+
+  <script>
+    async function fetchPoolData() {
+      const div = document.getElementById('result')
+      
+      try {
+        const res = await fetch('/api/pool')
+        const data = await res.json()
+        div.innerHTML = `
+          <h3>Pool Info</h3>
+          <p><strong>Address:</strong> ${data.address}</p>
+          <p><strong>Fee:</strong> ${data.fee}</p>
+          <p><strong>Price:</strong> ${data.price}</p>
+          <p><strong>Liquidity:</strong> ${data.liquidity}</p>
+          <p><strong>Current Tick:</strong> ${data.tick}</p>
+        `
+      } catch (error) {
+        div.innerHTML = 'Error: ' + error.message
+      }
+    }
+  </script>
+</body>
+</html>
